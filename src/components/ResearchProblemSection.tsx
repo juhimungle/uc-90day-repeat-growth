@@ -9,10 +9,13 @@ export function ResearchProblemSection() {
   const [tab, setTab] = useState<"interviews" | "problem">("interviews");
 
   return (
-    <section id="research" className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16">
+    <section
+      id="research"
+      className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.35 }}
@@ -21,10 +24,10 @@ export function ResearchProblemSection() {
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-700">
             Parts 3 &amp; 4 · Primary Research &amp; Problem Definition
           </span>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Why Satisfied Customers Still Don&apos;t Rebook Within 90 Days
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">
             6 qualitative interviews (completed UC booking in last 6 months; 3
             repeaters &amp; 3 non-repeaters across AC, Cleaning, Salon, Plumbing, and
             Appliances; zero PII/invoices collected).
@@ -32,7 +35,7 @@ export function ResearchProblemSection() {
         </motion.div>
 
         {/* Tab Switcher */}
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2">
           {[
             { id: "interviews" as const, label: "Primary Interviews (N=6)", icon: Users },
             { id: "problem" as const, label: "Problem Definition & Evolution", icon: Target },
@@ -70,12 +73,13 @@ export function ResearchProblemSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+              className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3"
             >
               {USER_INTERVIEWS.map((rec) => (
-                <div
+                <motion.div
                   key={rec.id}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+                  whileHover={{ y: -2 }}
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-shadow hover:shadow-sm"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -85,8 +89,8 @@ export function ResearchProblemSection() {
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                           rec.repeatedWithin90Days
-                            ? "bg-teal-50 text-teal-800 border border-teal-200"
-                            : "bg-amber-50 text-amber-900 border border-amber-200"
+                            ? "border border-teal-200 bg-teal-50 text-teal-800"
+                            : "border border-amber-200 bg-amber-50 text-amber-900"
                         }`}
                       >
                         {rec.repeatedWithin90Days ? (
@@ -102,19 +106,19 @@ export function ResearchProblemSection() {
                       {rec.persona}
                     </h3>
                     <p className="mt-0.5 text-xs text-slate-500">
-                      Anchor: {rec.anchorCategory} · Lifetime Bookings:{" "}
+                      Anchor: {rec.anchorCategory} · Lifetime:{" "}
                       <strong>{rec.lifetimeBookings}</strong>
                     </p>
 
-                    <blockquote className="mt-3 border-l-2 border-blue-600 pl-3 text-xs italic leading-relaxed text-slate-700">
+                    <blockquote className="mt-2.5 border-l-2 border-blue-600 pl-3 text-xs italic leading-relaxed text-slate-700">
                       &ldquo;{rec.keyQuote}&rdquo;
                     </blockquote>
                   </div>
 
-                  <p className="mt-4 border-t border-slate-100 pt-2.5 text-[11px] font-medium text-slate-500">
+                  <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] font-medium text-slate-500">
                     {rec.behaviorPattern}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
           ) : (
@@ -124,30 +128,28 @@ export function ResearchProblemSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="mt-6 space-y-6"
+              className="mt-5 space-y-5"
             >
-              {/* Evolution strip */}
               <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
                 {RESEARCH_EVOLUTION.map((step) => (
                   <div
                     key={step.stage}
-                    className="rounded-xl border border-slate-200 bg-white p-4"
+                    className="rounded-xl border border-slate-200 bg-white p-3.5"
                   >
                     <p className="text-xs font-bold text-blue-800">{step.stage}</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
                       {step.takeaway}
                     </p>
                   </div>
                 ))}
               </div>
 
-              {/* Structured Problem Articulation */}
-              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="rounded-xl border border-slate-200 bg-white p-5">
                   <h3 className="text-base font-bold text-slate-900">
                     Core Problem Statement (Non-Failure Churn)
                   </h3>
-                  <ul className="mt-3 space-y-2.5 text-sm text-slate-700">
+                  <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
                     <li>
                       <strong>Target Segment:</strong> Metro/Tier-1 urban working
                       households (1–3 lifetime UC bookings) with a satisfactory
@@ -160,13 +162,12 @@ export function ResearchProblemSection() {
                     <li>
                       <strong>Root Cause:</strong> UC treats booking completion as
                       the end of a transaction rather than the start of a 90-day
-                      home-care cycle—leaving users with no care memory, no DIY
-                      self-check triggers, and high mental effort to recall UC.
+                      home-care cycle—leaving users with no care memory or DIY
+                      triggers.
                     </li>
                     <li>
-                      <strong>Existing Workarounds:</strong> Society WhatsApp groups,
-                      building watchmen, speed-dial local technicians, or waiting
-                      until an emergency breakdown.
+                      <strong>Workarounds:</strong> Society WhatsApp groups,
+                      watchman/local contacts, or reactive emergency repairs.
                     </li>
                   </ul>
                 </div>
@@ -178,22 +179,19 @@ export function ResearchProblemSection() {
                       Rejected Shallow Framing &amp; Value Case
                     </h3>
                   </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
                     <strong>Explicitly Rejected:</strong> &ldquo;Customers had a bad
                     experience&rdquo; or &ldquo;Customers need an offer to come
-                    back.&rdquo; Our interviews proved non-repeaters often had
-                    5-star anchor jobs.
+                    back.&rdquo; Non-repeaters often had 5-star anchor jobs.
                   </p>
-                  <p className="mt-3 text-xs leading-relaxed text-slate-700">
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
                     <strong>User Value:</strong> Prevents expensive emergency
-                    breakdowns through 2-minute DIY self-checks and seasonal clarity—without
-                    spammy upsells.
+                    breakdowns through 2-minute DIY self-checks and seasonal clarity.
                   </p>
-                  <p className="mt-3 text-xs leading-relaxed text-slate-700">
-                    <strong>Urban Company Business Value:</strong> Converts
-                    one-off core bookings into multi-category 90-day habits,
-                    protecting the ~84% repeat NTV flywheel with zero margin
-                    erosion from discounts.
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                    <strong>Business Value:</strong> Converts one-off core bookings
+                    into multi-category 90-day habits, protecting ~84% repeat NTV
+                    with zero discount margin erosion.
                   </p>
                 </div>
               </div>

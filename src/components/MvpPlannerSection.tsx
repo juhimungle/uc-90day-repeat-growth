@@ -10,8 +10,13 @@ import {
   Check,
   Loader2,
   FlaskConical,
+  CheckSquare,
+  Square,
 } from "lucide-react";
-import type { MvpPlanResponse } from "@/lib/mvpPlanner";
+import {
+  generateMvpPlanHeuristic,
+  type MvpPlanResponse,
+} from "@/lib/mvpPlanner";
 import { MVP_USER_TESTING } from "@/data/projectData";
 
 export function MvpPlannerSection() {
@@ -23,7 +28,15 @@ export function MvpPlannerSection() {
   );
 
   const [loading, setLoading] = useState(false);
-  const [plan, setPlan] = useState<MvpPlanResponse | null>(null);
+  const [plan, setPlan] = useState<MvpPlanResponse>(() =>
+    generateMvpPlanHeuristic(
+      "AC Service / Repair",
+      "Bengaluru",
+      "Pre-Monsoon / Humid",
+      "2BHK Apartment (Working Couple)"
+    )
+  );
+  const [completedWindows, setCompletedWindows] = useState<Record<string, boolean>>({});
   const [copiedPlan, setCopiedPlan] = useState(false);
   const [activeTab, setActiveTab] = useState<"planner" | "testing">("planner");
 
@@ -43,14 +56,25 @@ export function MvpPlannerSection() {
       if (res.ok) {
         const data = (await res.json()) as MvpPlanResponse;
         setPlan(data);
+        setCompletedWindows({});
       }
     } finally {
       setLoading(false);
     }
   };
 
+  const toggleCheckpoint = (windowKey: string) => {
+    setCompletedWindows((prev) => ({
+      ...prev,
+      [windowKey]: !prev[windowKey],
+    }));
+  };
+
+  const completedCount = plan.checkpoints.filter(
+    (cp) => completedWindows[cp.window]
+  ).length;
+
   const copyChecklist = async () => {
-    if (!plan) return;
     const text = [
       `90-Day Home Care Plan (${plan.anchorService} · ${plan.city} · ${plan.season})`,
       plan.summaryNote,
@@ -71,10 +95,13 @@ export function MvpPlannerSection() {
   };
 
   return (
-    <section id="mvp" className="border-b border-slate-200 bg-slate-50 py-14 sm:py-16">
+    <section
+      id="mvp"
+      className="border-b border-slate-200 bg-slate-50 py-10 sm:py-12"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.35 }}
@@ -83,18 +110,19 @@ export function MvpPlannerSection() {
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-700">
             Parts 5 &amp; 6 · Customer-Side AI-Native MVP &amp; User Testing
           </span>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             90-Day Home Care &amp; Need-Trigger Planner
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:text-base">
             Turns a completed anchor booking into a personalized 90-day care
-            rhythm with <strong className="text-slate-900">DIY self-checks first</strong>—solving
+            rhythm with{" "}
+            <strong className="text-slate-900">DIY self-checks first</strong>—solving
             post-service forgetfulness without discounts or pushy upsells.
           </p>
         </motion.div>
 
         {/* Compliance Banner */}
-        <div className="mt-5 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-xs text-slate-800">
+        <div className="mt-4 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 text-xs text-slate-800">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-blue-800" />
           <p className="leading-relaxed">
             <strong>Strict MVP Compliance:</strong> This standalone customer-side
@@ -106,10 +134,18 @@ export function MvpPlannerSection() {
         </div>
 
         {/* Tabs */}
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-2">
           {[
-            { id: "planner" as const, label: "Live 90-Day Planner MVP", icon: CalendarCheck2 },
-            { id: "testing" as const, label: "User Testing & v1.1 Iterations (N=3)", icon: FlaskConical },
+            {
+              id: "planner" as const,
+              label: "Live 90-Day Planner MVP",
+              icon: CalendarCheck2,
+            },
+            {
+              id: "testing" as const,
+              label: "User Testing & v1.1 Iterations (N=3)",
+              icon: FlaskConical,
+            },
           ].map((t) => {
             const Icon = t.icon;
             const active = activeTab === t.id;
@@ -144,15 +180,15 @@ export function MvpPlannerSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12"
+              className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12"
             >
               {/* Form */}
               <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-4">
                 <h3 className="text-sm font-bold text-slate-900">
-                  Configure Your Completed Anchor Service
+                  Configure Completed Anchor Service
                 </h3>
 
-                <div className="mt-4 space-y-3.5">
+                <div className="mt-3.5 space-y-3">
                   <div>
                     <label
                       htmlFor="mvp-service"
@@ -229,9 +265,11 @@ export function MvpPlannerSection() {
                     </select>
                   </div>
 
-                  <button
+                  <motion.button
                     type="button"
                     disabled={loading}
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => void generatePlan()}
                     className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60"
                   >
@@ -241,119 +279,149 @@ export function MvpPlannerSection() {
                       <Sparkles className="h-4 w-4" />
                     )}
                     {loading
-                      ? "Building Roadmap..."
-                      : "Generate 90-Day Care & Need Roadmap"}
-                  </button>
+                      ? "Generating AI Roadmap..."
+                      : "Generate 90-Day Care Roadmap"}
+                  </motion.button>
                 </div>
               </div>
 
               {/* Timeline Output */}
               <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-8">
-                {!plan ? (
-                  <div className="flex min-h-[300px] flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
-                    <CalendarCheck2 className="h-8 w-8 text-slate-400" />
-                    <p className="mt-2 text-sm font-semibold text-slate-800">
-                      Generate a Personalized Day 1–90 Care Roadmap
-                    </p>
-                    <p className="mt-1 max-w-md text-xs text-slate-500">
-                      Select an anchor service and household context on the left,
-                      then click Generate to test the live MVP.
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3.5">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900">
+                      {plan.anchorService} · {plan.city} ({plan.season})
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      {plan.summaryNote}
                     </p>
                   </div>
-                ) : (
-                  <div>
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4">
-                      <div>
-                        <h3 className="text-base font-bold text-slate-900">
-                          {plan.anchorService} · {plan.city} ({plan.season})
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                          {plan.summaryNote}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => void copyChecklist()}
-                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50"
-                      >
-                        {copiedPlan ? (
-                          <>
-                            <Check className="h-3.5 w-3.5 text-teal-700" />
-                            Copied
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" />
-                            Copy 90-Day Checklist
-                          </>
-                        )}
-                      </button>
-                    </div>
+                  <motion.button
+                    type="button"
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => void copyChecklist()}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+                  >
+                    {copiedPlan ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-teal-700" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Copy 90-Day Checklist
+                      </>
+                    )}
+                  </motion.button>
+                </div>
 
-                    <div className="mt-5 space-y-4">
-                      {plan.checkpoints.map((cp, idx) => (
-                        <motion.div
-                          key={cp.window}
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.25, delay: idx * 0.08 }}
-                          className="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div className="flex items-center gap-2">
-                              <span className="rounded-md bg-blue-700 px-2.5 py-1 text-xs font-bold text-white">
-                                {cp.window}
-                              </span>
-                              <h4 className="text-sm font-bold text-slate-900">
-                                {cp.phaseTitle}
-                              </h4>
-                            </div>
-                            <span
-                              className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                                cp.paidServiceNeeded.startsWith("No")
-                                  ? "bg-teal-100 text-teal-900"
-                                  : "bg-slate-200 text-slate-800"
+                {/* Interactive Checkpoint Progress Bar */}
+                <div className="mt-3.5 flex items-center justify-between gap-3 text-xs">
+                  <span className="font-medium text-slate-700">
+                    Self-Check Progress: <strong>{completedCount}/{plan.checkpoints.length}</strong> completed
+                  </span>
+                  <span className="text-[11px] text-slate-500">
+                    {plan.engineMode}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <motion.div
+                    className="h-full rounded-full bg-teal-600"
+                    initial={false}
+                    animate={{
+                      width: `${
+                        plan.checkpoints.length > 0
+                          ? (completedCount / plan.checkpoints.length) * 100
+                          : 0
+                      }%`,
+                    }}
+                    transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                  />
+                </div>
+
+                <div className="mt-4 space-y-3">
+                  {plan.checkpoints.map((cp, idx) => {
+                    const isDone = Boolean(completedWindows[cp.window]);
+                    return (
+                      <motion.div
+                        key={cp.window + plan.anchorService}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.25, delay: idx * 0.08 }}
+                        className={`rounded-xl border p-4 transition ${
+                          isDone
+                            ? "border-teal-300 bg-teal-50/40"
+                            : "border-slate-200 bg-slate-50/70"
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => toggleCheckpoint(cp.window)}
+                              aria-label={`Mark ${cp.window} milestone complete`}
+                              className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md text-slate-700 hover:bg-white"
+                            >
+                              {isDone ? (
+                                <CheckSquare className="h-5 w-5 text-teal-700" />
+                              ) : (
+                                <Square className="h-5 w-5 text-slate-400" />
+                              )}
+                            </button>
+                            <span className="rounded-md bg-blue-700 px-2.5 py-1 text-xs font-bold text-white">
+                              {cp.window}
+                            </span>
+                            <h4
+                              className={`text-sm font-bold ${
+                                isDone
+                                  ? "text-teal-900 line-through"
+                                  : "text-slate-900"
                               }`}
                             >
-                              {cp.paidServiceNeeded}
-                            </span>
+                              {cp.phaseTitle}
+                            </h4>
                           </div>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                              cp.paidServiceNeeded.startsWith("No")
+                                ? "bg-teal-100 text-teal-900"
+                                : "bg-slate-200 text-slate-800"
+                            }`}
+                          >
+                            {cp.paidServiceNeeded}
+                          </span>
+                        </div>
 
-                          <div className="mt-3 space-y-1.5 text-xs leading-relaxed text-slate-700">
-                            <p>
-                              <strong className="text-slate-900">
-                                2-Min DIY Self-Check:
-                              </strong>{" "}
-                              {cp.diySelfCheck}
+                        <div className="mt-2.5 space-y-1.5 pl-1 text-xs leading-relaxed text-slate-700">
+                          <p>
+                            <strong className="text-slate-900">
+                              2-Min DIY Self-Check:
+                            </strong>{" "}
+                            {cp.diySelfCheck}
+                          </p>
+                          <p>
+                            <strong className="text-slate-900">
+                              Why This Matters Now:
+                            </strong>{" "}
+                            {cp.whyNow}
+                          </p>
+                          <p>
+                            <strong className="text-slate-900">Next Step:</strong>{" "}
+                            {cp.recommendedAction}
+                          </p>
+                          {cp.suggestedCoreCategory && (
+                            <p className="pt-0.5 font-medium text-blue-800">
+                              Relevant Core Category (if triggered):{" "}
+                              {cp.suggestedCoreCategory}
                             </p>
-                            <p>
-                              <strong className="text-slate-900">
-                                Why This Matters Now:
-                              </strong>{" "}
-                              {cp.whyNow}
-                            </p>
-                            <p>
-                              <strong className="text-slate-900">
-                                Next Step:
-                              </strong>{" "}
-                              {cp.recommendedAction}
-                            </p>
-                            {cp.suggestedCoreCategory && (
-                              <p className="pt-1 font-medium text-blue-800">
-                                Relevant Core Category (if triggered):{" "}
-                                {cp.suggestedCoreCategory}
-                              </p>
-                            )}
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-
-                    <p className="mt-3 text-[11px] text-slate-400">
-                      Planner Mode: {plan.engineMode}
-                    </p>
-                  </div>
-                )}
+                          )}
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
               </div>
             </motion.div>
           ) : (
@@ -363,27 +431,28 @@ export function MvpPlannerSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3"
+              className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3"
             >
               {MVP_USER_TESTING.map((item) => (
-                <div
+                <motion.div
                   key={item.userLabel}
-                  className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+                  whileHover={{ y: -2 }}
+                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
                 >
                   <p className="text-xs font-bold text-blue-800">
                     {item.userLabel}
                   </p>
                   <p className="mt-0.5 text-xs text-slate-500">{item.segment}</p>
-                  <p className="mt-3 text-xs leading-relaxed text-slate-700">
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
                     <strong>Task:</strong> {item.taskAttempted}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-700">
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-700">
                     <strong>Observation:</strong> {item.observation}
                   </p>
-                  <div className="mt-3 rounded-lg border border-teal-200 bg-teal-50/60 p-2.5 text-xs text-teal-950">
+                  <div className="mt-2.5 rounded-lg border border-teal-200 bg-teal-50/60 p-2.5 text-xs text-teal-950">
                     <strong>v1.1 Iteration Shipped:</strong> {item.v1Change}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
           )}

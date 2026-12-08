@@ -9,7 +9,7 @@ import { MetricsRisksSection } from "@/components/MetricsRisksSection";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen overflow-x-hidden bg-slate-50">
       <Navbar />
       <main>
         <HeroSection />
