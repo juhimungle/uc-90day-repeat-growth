@@ -341,7 +341,7 @@ export function MvpPlannerSection() {
                   />
                 </div>
 
-                <div className="mt-4 space-y-3">
+                <div className="relative mt-4 space-y-3 pl-4 before:absolute before:bottom-4 before:left-[7px] before:top-4 before:w-0.5 before:bg-slate-200">
                   {plan.checkpoints.map((cp, idx) => {
                     const isDone = Boolean(completedWindows[cp.window]);
                     return (
@@ -350,12 +350,18 @@ export function MvpPlannerSection() {
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.25, delay: idx * 0.08 }}
-                        className={`rounded-xl border p-4 transition ${
+                        className={`relative rounded-xl border p-4 transition ${
                           isDone
                             ? "border-teal-300 bg-teal-50/40"
                             : "border-slate-200 bg-slate-50/70"
                         }`}
                       >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute -left-[15px] top-5 h-3.5 w-3.5 rounded-full border-2 border-white shadow-xs ${
+                            isDone ? "bg-teal-600" : "bg-blue-700"
+                          }`}
+                        />
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <button

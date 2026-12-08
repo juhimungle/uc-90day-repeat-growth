@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   XCircle,
   SlidersHorizontal,
+  Search,
 } from "lucide-react";
 import {
   SOURCE_VOLUMES,
@@ -20,14 +21,23 @@ type EvidenceFilter = "All" | "Matches" | "Overrides / Mismatches";
 
 export function EvidenceLogSection() {
   const [filter, setFilter] = useState<EvidenceFilter>("All");
+  const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
 
   const filteredItems = useMemo(() => {
-    if (filter === "Matches") return GOLDEN_SET_ITEMS.filter((i) => i.match);
-    if (filter === "Overrides / Mismatches")
-      return GOLDEN_SET_ITEMS.filter((i) => !i.match);
-    return GOLDEN_SET_ITEMS;
-  }, [filter]);
+    const q = query.trim().toLowerCase();
+    return GOLDEN_SET_ITEMS.filter((i) => {
+      if (filter === "Matches" && !i.match) return false;
+      if (filter === "Overrides / Mismatches" && i.match) return false;
+      if (!q) return true;
+      return (
+        i.snippet.toLowerCase().includes(q) ||
+        i.source.toLowerCase().includes(q) ||
+        i.humanLabel.dropoutDriver.toLowerCase().includes(q) ||
+        i.humanLabel.category.toLowerCase().includes(q)
+      );
+    });
+  }, [filter, query]);
 
   const matchCount = GOLDEN_SET_ITEMS.filter((i) => i.match).length;
   const agreementPct = Math.round((matchCount / GOLDEN_SET_ITEMS.length) * 100);
@@ -127,14 +137,32 @@ export function EvidenceLogSection() {
         </div>
 
         {/* Golden Set Filter Bar */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-t-xl border border-b-0 border-slate-200 bg-slate-50 px-4 py-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-            <FileCheck2 className="h-4 w-4 text-blue-700" />
-            <span>20-Item Hand-Labelled Golden Set</span>
+        <div className="mt-6 flex flex-col gap-3 rounded-t-xl border border-b-0 border-slate-200 bg-slate-50 px-4 py-3 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+              <FileCheck2 className="h-4 w-4 text-blue-700" />
+              <span>20-Item Hand-Labelled Golden Set</span>
+            </div>
+            <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-900">
+              {agreementPct}% Agreement ({matchCount}/{GOLDEN_SET_ITEMS.length})
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <SlidersHorizontal className="mr-1 h-3.5 w-3.5 text-slate-500" />
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search snippets or drivers..."
+                aria-label="Search golden set"
+                className="min-h-[40px] w-48 rounded-lg border border-slate-300 bg-white pl-8 pr-2.5 text-xs text-slate-900 focus:border-blue-600 focus:outline-none sm:w-56"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <SlidersHorizontal className="mr-0.5 h-3.5 w-3.5 text-slate-500" />
             {(["All", "Matches", "Overrides / Mismatches"] as const).map(
               (status) => {
                 const active = filter === status;
@@ -167,6 +195,7 @@ export function EvidenceLogSection() {
                 );
               }
             )}
+            </div>
           </div>
         </div>
 

@@ -51,31 +51,30 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      {/* Top Scroll Progress Bar */}
       <motion.div
         className="h-1 w-full origin-left bg-blue-700"
         style={{ scaleX }}
         aria-hidden="true"
       />
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         <a
           href="#overview"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick("overview");
           }}
-          className="flex min-h-[44px] items-center gap-2.5 text-slate-900"
+          className="flex min-h-[44px] shrink-0 items-center gap-2.5 text-slate-900"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-white shadow-xs">
             <Compass className="h-5 w-5" />
           </span>
           <div className="leading-tight">
-            <span className="block text-sm font-semibold tracking-tight">
-              Consumer Growth · 90-Day Repeat
+            <span className="block whitespace-nowrap text-sm font-bold tracking-tight">
+              UC · 90-Day Repeat
             </span>
-            <span className="block text-xs text-slate-500">
-              Urban Company Case &amp; AI MVP
+            <span className="hidden whitespace-nowrap text-[11px] text-slate-500 sm:block">
+              Consumer Growth &amp; AI MVP
             </span>
           </div>
         </a>
@@ -89,7 +88,7 @@ export function Navbar() {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`relative min-h-[44px] rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                className={`relative min-h-[44px] whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors xl:text-sm ${
                   isActive
                     ? "text-blue-800"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
@@ -99,7 +98,7 @@ export function Navbar() {
                   <motion.span
                     layoutId="activeNav"
                     transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-lg bg-blue-50 border border-blue-200/70"
+                    className="absolute inset-0 -z-10 rounded-lg border border-blue-200/80 bg-blue-50"
                   />
                 )}
                 {item.label}
@@ -141,7 +140,7 @@ export function Navbar() {
                     onClick={() => handleNavClick(item.id)}
                     className={`flex min-h-[44px] w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-medium ${
                       isActive
-                        ? "bg-blue-50 text-blue-800 border border-blue-200"
+                        ? "border border-blue-200 bg-blue-50 text-blue-800"
                         : "text-slate-700 hover:bg-slate-100"
                     }`}
                   >

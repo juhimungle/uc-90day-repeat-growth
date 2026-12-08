@@ -173,12 +173,23 @@ export function DiscoveryEngineSection() {
             </div>
 
             <div className="mt-3">
-              <label
-                htmlFor="disc-text"
-                className="mb-1 block text-xs font-medium text-slate-700"
-              >
-                Public Feedback Snippet
-              </label>
+              <div className="mb-1 flex items-center justify-between">
+                <label
+                  htmlFor="disc-text"
+                  className="block text-xs font-medium text-slate-700"
+                >
+                  Public Feedback Snippet
+                </label>
+                {text.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setText("")}
+                    className="text-xs font-medium text-slate-500 hover:text-slate-800"
+                  >
+                    Clear text
+                  </button>
+                )}
+              </div>
               <textarea
                 id="disc-text"
                 rows={3}
@@ -272,6 +283,14 @@ export function DiscoveryEngineSection() {
                   <p className="mt-1 text-sm font-semibold text-slate-900">
                     {result.dropoutDriver}
                   </p>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                    <motion.div
+                      className="h-full rounded-full bg-blue-700"
+                      initial={{ width: 0 }}
+                      animate={{ width: `${Math.min(Math.max(result.opportunityScore, 0), 100)}%` }}
+                      transition={{ type: "spring", stiffness: 220, damping: 24 }}
+                    />
+                  </div>
                 </div>
 
                 <div className="rounded-lg border border-blue-100 bg-blue-50/50 p-3">

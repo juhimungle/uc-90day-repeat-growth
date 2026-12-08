@@ -6,6 +6,7 @@ import { ResearchProblemSection } from "@/components/ResearchProblemSection";
 import { EvidenceLogSection } from "@/components/EvidenceLogSection";
 import { MvpPlannerSection } from "@/components/MvpPlannerSection";
 import { MetricsRisksSection } from "@/components/MetricsRisksSection";
+import { ScrollToTop } from "@/components/ScrollToTop";
 
 export default function HomePage() {
   return (
@@ -20,6 +21,7 @@ export default function HomePage() {
         <MvpPlannerSection />
         <MetricsRisksSection />
       </main>
+      <ScrollToTop />
     </div>
   );
 }
