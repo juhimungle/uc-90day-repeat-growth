@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Target, AlertTriangle, ChevronDown } from "lucide-react";
 import { SUCCESS_METRICS, RISKS_AND_MITIGATIONS } from "@/data/projectData";
+import { Tilt3DCard } from "@/components/Motion3D";
 
 export function MetricsRisksSection() {
   const [openRisk, setOpenRisk] = useState<string>("risk-1");
@@ -28,11 +29,11 @@ export function MetricsRisksSection() {
           </motion.div>
 
           <div className="mt-6 grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-            {SUCCESS_METRICS.map((m) => (
-              <motion.div
+            {SUCCESS_METRICS.map((m, idx) => (
+              <Tilt3DCard
                 key={m.name}
-                whileHover={{ y: -2 }}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition-shadow hover:shadow-xs"
+                delay={idx * 0.04}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 shadow-xs transition-shadow hover:shadow-md"
               >
                 <span className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-2.5 py-0.5 text-[11px] font-semibold text-white">
                   <Target className="h-3 w-3" />
@@ -47,7 +48,7 @@ export function MetricsRisksSection() {
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
                   <strong>Rationale:</strong> {m.rationale}
                 </p>
-              </motion.div>
+              </Tilt3DCard>
             ))}
           </div>
 
@@ -58,13 +59,13 @@ export function MetricsRisksSection() {
             </h3>
 
             <div className="mt-3.5 grid grid-cols-1 gap-3 md:grid-cols-2">
-              {RISKS_AND_MITIGATIONS.map((r) => {
+              {RISKS_AND_MITIGATIONS.map((r, idx) => {
                 const isOpen = openRisk === r.id;
                 return (
-                  <motion.div
+                  <Tilt3DCard
                     key={r.id}
-                    whileHover={{ y: -2 }}
-                    className="rounded-xl border border-slate-200 bg-white shadow-xs"
+                    delay={idx * 0.04}
+                    className="rounded-xl border border-slate-200 bg-white shadow-xs transition-shadow hover:shadow-md"
                   >
                     <button
                       type="button"
@@ -102,7 +103,7 @@ export function MetricsRisksSection() {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </motion.div>
+                  </Tilt3DCard>
                 );
               })}
             </div>

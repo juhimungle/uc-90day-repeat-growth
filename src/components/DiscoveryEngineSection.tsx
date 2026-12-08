@@ -16,6 +16,7 @@ import {
   analyzeFeedbackHeuristic,
   type DiscoveryResult,
 } from "@/lib/discoveryEngine";
+import { Reveal3D } from "@/components/Motion3D";
 
 export function DiscoveryEngineSection() {
   const [text, setText] = useState(DISCOVERY_SAMPLES[0].text);
@@ -92,6 +93,7 @@ export function DiscoveryEngineSection() {
         </motion.div>
 
         {/* Live Classifier Grid */}
+        <Reveal3D>
         <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Input Column */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-7">
@@ -240,10 +242,11 @@ export function DiscoveryEngineSection() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={result.dropoutDriver + result.opportunityScore + result.category}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2 }}
+                initial={{ opacity: 0, rotateX: -12, y: 10 }}
+                animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                exit={{ opacity: 0, rotateX: 12, y: -10 }}
+                transition={{ duration: 0.25 }}
+                style={{ perspective: 900, transformStyle: "preserve-3d" }}
                 className="mt-3.5 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -314,6 +317,7 @@ export function DiscoveryEngineSection() {
             </AnimatePresence>
           </div>
         </div>
+        </Reveal3D>
 
         {/* Opportunity Matrix & Bias Explainer Tabs */}
         <div className="mt-7 rounded-xl border border-slate-200 bg-white p-5">

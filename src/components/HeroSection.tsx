@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { ShieldCheck, ArrowDownRight, Sparkles } from "lucide-react";
 import { PROJECT_META } from "@/data/projectData";
+import { Tilt3DCard, Reveal3D } from "@/components/Motion3D";
 
 function AnimatedCounter({
   target,
@@ -129,14 +130,10 @@ export function HeroSection() {
               detail: "reviews, Reddit threads, YouTube & investor letters",
             },
           ].map((kpi, idx) => (
-            <motion.div
+            <Tilt3DCard
               key={kpi.label}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -3 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.3, delay: idx * 0.05 }}
-              className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 transition-shadow hover:shadow-sm"
+              delay={idx * 0.05}
+              className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 shadow-xs transition-shadow hover:shadow-md"
             >
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 {kpi.label}
@@ -147,18 +144,13 @@ export function HeroSection() {
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 {kpi.detail}
               </p>
-            </motion.div>
+            </Tilt3DCard>
           ))}
         </div>
 
         {/* Hard Constraints Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.3 }}
-          className="mt-6 rounded-xl border border-teal-200 bg-teal-50/70 p-4"
-        >
+        <Reveal3D delay={0.1}>
+          <div className="mt-6 rounded-xl border border-teal-200 bg-teal-50/70 p-4 shadow-xs">
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-teal-800" />
             <div>
@@ -180,7 +172,8 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-        </motion.div>
+          </div>
+        </Reveal3D>
       </div>
     </section>
   );

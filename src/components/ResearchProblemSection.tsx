@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Users, Target, CheckCircle2, XCircle, ShieldAlert } from "lucide-react";
 import { USER_INTERVIEWS, RESEARCH_EVOLUTION } from "@/data/projectData";
+import { Tilt3DCard } from "@/components/Motion3D";
 
 export function ResearchProblemSection() {
   const [tab, setTab] = useState<"interviews" | "problem">("interviews");
@@ -75,11 +76,11 @@ export function ResearchProblemSection() {
               transition={{ duration: 0.2 }}
               className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2 lg:grid-cols-3"
             >
-              {USER_INTERVIEWS.map((rec) => (
-                <motion.div
+              {USER_INTERVIEWS.map((rec, idx) => (
+                <Tilt3DCard
                   key={rec.id}
-                  whileHover={{ y: -2 }}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-shadow hover:shadow-sm"
+                  delay={idx * 0.04}
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-shadow hover:shadow-md"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -118,7 +119,7 @@ export function ResearchProblemSection() {
                   <p className="mt-3 border-t border-slate-100 pt-2 text-[11px] font-medium text-slate-500">
                     {rec.behaviorPattern}
                   </p>
-                </motion.div>
+                </Tilt3DCard>
               ))}
             </motion.div>
           ) : (

@@ -18,6 +18,7 @@ import {
   type MvpPlanResponse,
 } from "@/lib/mvpPlanner";
 import { MVP_USER_TESTING } from "@/data/projectData";
+import { Tilt3DCard } from "@/components/Motion3D";
 
 export function MvpPlannerSection() {
   const [anchorService, setAnchorService] = useState("AC Service / Repair");
@@ -347,10 +348,12 @@ export function MvpPlannerSection() {
                     return (
                       <motion.div
                         key={cp.window + plan.anchorService}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.25, delay: idx * 0.08 }}
-                        className={`relative rounded-xl border p-4 transition ${
+                        initial={{ opacity: 0, rotateX: 10, y: 12 }}
+                        animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                        transition={{ duration: 0.3, delay: idx * 0.08 }}
+                        style={{ perspective: 900, transformStyle: "preserve-3d" }}
+                        whileHover={{ y: -2 }}
+                        className={`relative rounded-xl border p-4 shadow-xs transition ${
                           isDone
                             ? "border-teal-300 bg-teal-50/40"
                             : "border-slate-200 bg-slate-50/70"
@@ -439,11 +442,11 @@ export function MvpPlannerSection() {
               transition={{ duration: 0.2 }}
               className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3"
             >
-              {MVP_USER_TESTING.map((item) => (
-                <motion.div
+              {MVP_USER_TESTING.map((item, idx) => (
+                <Tilt3DCard
                   key={item.userLabel}
-                  whileHover={{ y: -2 }}
-                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs"
+                  delay={idx * 0.05}
+                  className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-shadow hover:shadow-md"
                 >
                   <p className="text-xs font-bold text-blue-800">
                     {item.userLabel}
@@ -458,7 +461,7 @@ export function MvpPlannerSection() {
                   <div className="mt-2.5 rounded-lg border border-teal-200 bg-teal-50/60 p-2.5 text-xs text-teal-950">
                     <strong>v1.1 Iteration Shipped:</strong> {item.v1Change}
                   </div>
-                </motion.div>
+                </Tilt3DCard>
               ))}
             </motion.div>
           )}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { GitBranch, ArrowRight, Ban, ChevronDown } from "lucide-react";
 import { METRIC_DECOMPOSITION } from "@/data/projectData";
+import { Tilt3DCard, Reveal3D } from "@/components/Motion3D";
 
 export function MetricTreeSection() {
   const [expandedId, setExpandedId] = useState<string>("stage-1");
@@ -37,14 +38,10 @@ export function MetricTreeSection() {
           {METRIC_DECOMPOSITION.map((node, index) => {
             const isOpen = expandedId === node.id;
             return (
-              <motion.div
+              <Tilt3DCard
                 key={node.id}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -2 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 transition-shadow hover:shadow-xs"
+                delay={index * 0.05}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 shadow-xs transition-shadow hover:shadow-md"
               >
                 <button
                   type="button"
@@ -99,12 +96,13 @@ export function MetricTreeSection() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </Tilt3DCard>
             );
           })}
         </div>
 
         {/* Out of scope strip */}
+        <Reveal3D delay={0.1}>
         <div className="mt-5 flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-900 p-4 text-white sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <Ban className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
@@ -126,6 +124,7 @@ export function MetricTreeSection() {
             <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </div>
+        </Reveal3D>
       </div>
     </section>
   );

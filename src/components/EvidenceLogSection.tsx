@@ -16,6 +16,7 @@ import {
   GOLDEN_SET_ITEMS,
   HUMAN_OVERRIDES,
 } from "@/data/evidenceLogData";
+import { Tilt3DCard } from "@/components/Motion3D";
 
 type EvidenceFilter = "All" | "Matches" | "Overrides / Mismatches";
 
@@ -113,10 +114,11 @@ export function EvidenceLogSection() {
 
         {/* Source Volume Cards */}
         <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {SOURCE_VOLUMES.map((src) => (
-            <div
+          {SOURCE_VOLUMES.map((src, idx) => (
+            <Tilt3DCard
               key={src.source}
-              className="rounded-xl border border-slate-200 bg-slate-50 p-4"
+              delay={idx * 0.04}
+              className="rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-xs transition-shadow hover:shadow-md"
             >
               <div className="flex items-center justify-between">
                 <span className="text-lg font-bold text-slate-900">
@@ -132,7 +134,7 @@ export function EvidenceLogSection() {
               <p className="mt-1 text-[11px] leading-relaxed text-slate-600">
                 {src.biasNote}
               </p>
-            </div>
+            </Tilt3DCard>
           ))}
         </div>
 
@@ -267,11 +269,11 @@ export function EvidenceLogSection() {
             3 Human-in-the-Loop AI Output Rejections &amp; Corrections
           </h3>
           <div className="mt-3 grid grid-cols-1 gap-3.5 lg:grid-cols-3">
-            {HUMAN_OVERRIDES.map((ovr) => (
-              <motion.div
+            {HUMAN_OVERRIDES.map((ovr, idx) => (
+              <Tilt3DCard
                 key={ovr.id}
-                whileHover={{ y: -2 }}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                delay={idx * 0.05}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 shadow-xs transition-shadow hover:shadow-md"
               >
                 <span className="text-xs font-bold text-blue-800">{ovr.id}</span>
                 <h4 className="mt-1 text-sm font-bold text-slate-900">
@@ -291,7 +293,7 @@ export function EvidenceLogSection() {
                     {ovr.ruleUpdated}
                   </p>
                 </div>
-              </motion.div>
+              </Tilt3DCard>
             ))}
           </div>
         </div>
