@@ -1,0 +1,202 @@
+NEXTLEAP PRODUCT MANAGER FELLOWSHIP - GRADUATION PROJECT (NOV 2026)
+Submission Deadline: 13 December 2026, 3:59:00 PM IST (Asia/Calcutta)
+(No submissions will be accepted after the deadline, even if it is by a few seconds!)
+
+====================================================================
+ROLE & CONTEXT
+====================================================================
+You are a Product Manager on the Consumer Growth Team at Urban Company.
+
+A customer books a home service on Urban Company: a deep clean, an AC service, a plumber, a salon visit. The professional arrives, the job is done, and they pay. Then they get on with their week.
+Some book again within a few weeks. Many do not. The team does not know what separates the two.
+
+Strategic Goal:
+Increase the percentage of customers who book another service within 90 days of a completed booking.
+
+Metric Definition:
+Pick a month. Every customer whose first completed booking in that month was in a core category is counted once, and that booking is their anchor booking. Quick-service housekeeping (InstaHelp) is excluded. A customer "books another service" if they complete any later booking, in any category, within 90 days of the anchor booking. Redos, warranty claims and bookings that end in a refund do not count.
+
+Business Context:
+Customers who return are central to the business: about 84% of Urban Company's net transaction value comes from repeat customers.
+
+Core Constraints:
+- You are not being given the underlying user problem. Your task is to discover it.
+- You CANNOT offer discounts, coupons or memberships, change pricing, or change what service professionals earn or how they are managed.
+- Your solution must work from the customer's side.
+
+====================================================================
+PART 1: BUILD AN AI-POWERED DISCOVERY ENGINE
+====================================================================
+Before proposing any solution, you must build an AI-powered system that analyzes user feedback at scale.
+
+Tools you may use:
+Claude, GPTs, Agents, Workflows, n8n, Zapier, Perplexity, or any AI-native stack of your choice.
+
+Sources to analyze:
+- App Store reviews
+- Play Store reviews
+- Review and complaint sites such as Trustpilot and consumer complaint forums
+- Reddit discussions from Indian city and household communities
+- Social media conversations about home services
+- YouTube comments on home-service and cleaning videos
+- Urban Company's public shareholder letters and earnings-call transcripts
+- Other publicly available conversations about booking home services in India
+
+Data Constraint:
+Use only sources you are permitted to access. Do not scrape logged-in Urban Company pages or the app.
+
+Questions your discovery engine should help answer:
+- What do customers expect once a booking is complete?
+- How do they decide that a home service is needed, and when?
+- Who or what do they turn to when they need the same kind of service again, or a different one?
+- How do customers describe why they did or did not book again, in their own words?
+- What do they do outside the app: local providers, neighbours, family, WhatsApp groups?
+- What separates customers who return from customers who do not, in their own accounts?
+- How do these patterns differ by service category, city, household type and how the customer first found Urban Company?
+- What unmet needs emerge consistently across conversations?
+
+Bias & Depth Requirements:
+- Public posts over-represent people who had a bad experience, and customers who simply never came back leave no trace at all. Your workflow should show how it accounts for both biases.
+- Your workflow should go beyond summarizing reviews or performing sentiment analysis. It should enable you to identify, quantify where possible, and compare potential opportunity areas that could influence the stated business metric.
+- Demonstrate how your workflow gathers and analyzes data, how themes are identified, how insights are generated, and how you validated the quality of the insights (see the AI Evidence Log under Deliverables).
+
+====================================================================
+PART 2: BREAK DOWN THE BUSINESS METRIC
+====================================================================
+Break down:
+"Share of customers who complete another booking within 90 days of a completed booking"
+into the relevant product outcomes and user behaviors that could influence it.
+
+Develop your own decomposition from your understanding of the product and the evidence from your discovery engine. Consider sample questions such as:
+- Which parts of this metric can the product influence from the customer's side, and which cannot?
+- How would you measure each part using only what a customer can tell you or what is publicly available?
+- Does the metric behave differently for different service categories, cities or kinds of households?
+
+Use this decomposition alongside the output of your discovery engine to determine where the highest-potential opportunities lie.
+
+====================================================================
+PART 3: VALIDATE THE OPPORTUNITY THROUGH USER RESEARCH
+====================================================================
+AI-generated insights are only a starting point.
+
+Requirements:
+- Choose a target user segment and opportunity area based on your analysis.
+- Conduct 5 to 6 user interviews with respondents belonging to the segment you have chosen.
+- Respondents should have completed an Urban Company booking in the last 6 months.
+- Include both people who booked again within 90 days and people who did not, and together cover more than one service category.
+- Record how many bookings each respondent has made in total.
+- Think carefully about the research methodology you would choose.
+
+What to understand:
+- How they decided to book that service, and how they found Urban Company
+- What happened after the service was done, and what they expected
+- What other services their home or household has needed since, and how they handled each
+- What they did when they needed something done, and who or what they turned to
+- What would have made them book again, or what stopped them
+- How they think about home services in general: planned, reactive or avoided
+
+Privacy Rule:
+Do not collect booking screenshots, invoices, addresses, phone numbers or other personal documents from respondents.
+
+====================================================================
+PART 4: DEFINE THE PROBLEM
+====================================================================
+Based on your discovery engine and primary research, clearly articulate:
+- Your target user segment
+- The scenario in the customer journey you are solving for
+- The product outcome you intend to influence
+- The root cause
+- Existing user workarounds
+- Why solving the problem creates meaningful user value
+- Why solving the problem makes business sense for Urban Company
+
+Show how your thinking evolved across:
+Business Metric -> Product Outcomes -> AI Discovery -> Primary Research -> Problem Definition
+Show how your primary research validated or challenged what your discovery engine surfaced.
+
+DO NOT frame the problem simply as:
+- "Customers had a bad experience."
+- "Customers need an offer to come back."
+
+Your research should uncover why customers in the segment you chose did or did not book again, even when nothing went wrong with the booking.
+
+====================================================================
+PART 5: BUILD AND DEPLOY AN AI-NATIVE MVP
+====================================================================
+Based on the problem you identify, design, build and deploy a functional MVP. It may take the form of:
+- A feature within the Urban Company app
+- An AI-powered workflow
+- An AI agent
+- A standalone experience connected to the home-services journey
+
+MVP Constraints:
+- Must NOT book services
+- Must NOT message Urban Company or service professionals
+- Must NOT take any action on a customer's account on their behalf
+- Must NOT scrape Urban Company
+- Must work from what the customer provides and from publicly available information
+- Must be deployed to production so another person can use it to attempt a real task (mentors will test it).
+
+====================================================================
+PART 6: TEST YOUR MVP WITH USERS
+====================================================================
+Return to at least 3 users from your target segment and ask them to use your MVP on a real task. Document what you learned and what you would change in the next iteration.
+
+====================================================================
+PART 7: DEFINE SUCCESS
+====================================================================
+Start with the business metric. Then define the metrics your solution would influence:
+- Leading indicators
+- Guardrail metrics
+- The definition of each metric
+- Your rationale for choosing them
+- How you would measure whether your agent chooses the right tool at the right moment
+- How you would know your solution is not nudging customers towards services they do not need
+
+====================================================================
+PART 8: RISKS & MITIGATION STEPS
+====================================================================
+Think about why your solution might fail. Identify the most important risks for your specific solution and propose mitigation plans.
+
+====================================================================
+DELIVERABLES
+====================================================================
+1. [Link] AI Discovery Engine
+   - Link where the workflow can be tested
+   - A 1-slide explanation inside the final deck outlining how it works
+
+2. [PDF] 10-slide deck communicating:
+   - Business metric decomposition
+   - Discovery engine findings
+   - User research
+   - Chosen target segment
+   - Root cause and problem definition
+   - Solution rationale
+   - MVP and user testing
+   - Success metrics
+   - Risks and limitations
+
+3. [Link] Deployed AI-Native MVP
+   - A publicly accessible prototype, workflow or agent that can be interacted with and tested
+
+4. [Link] AI Evidence Log (one document, view access for anyone with the link)
+   - Sources and volume your discovery engine analysed
+   - A golden set of about 20 items you labelled by hand, how often your engine agreed with you, and where it failed
+   - 2 to 3 places where you rejected or corrected AI output, and why
+
+====================================================================
+GUIDELINES FOR THE DECK
+====================================================================
+- Name of the Fellow should NOT be present anywhere in the slide deck.
+- 10 slides max (title slide, if you choose to have it, should be counted within the 10 slides).
+- Slide title should state the key message of the slide for easier reading (e.g., don't write "Problem" as the slide title; state the problem succinctly in the slide title).
+- If using a background colour for the slides, ensure the text is readable.
+- Choose colours carefully keeping in mind the reader may be colour blind.
+- Link supporting artefacts (e.g., survey URLs etc.) via a hyperlink and ensure the reader has access to the documents (lack of access may reduce scores).
+- Maximum file size: less than 40 MB.
+- File naming format: e.g., NL_PhonePe (so NL_UrbanCompany).
+- Minimum font size (strictly adhered to):
+  * 14 for Google Slides or PPT
+  * 26 for Figma (frame of 1920*1080px)
+  * 22 for Canva (frame of 1920*1080px)
+- Submission Deadline: 13 December, 2026 3:59:00 PM IST (no late submissions accepted, even by a few seconds).
